@@ -21,18 +21,18 @@ export default function Symptoms() {
       <section className="container-x py-12">
         <div className="mb-6 flex flex-wrap gap-2">
           {Object.entries(CATS).map(([k, v]) => (
-            <button key={k} onClick={() => setCat(k)} className={`rounded-full border px-4 py-1.5 text-sm font-medium ${cat === k ? "border-brand-500 bg-brand-50 text-brand-700" : "border-slate-200 bg-white"}`}>{v}</button>
+            <button key={k} onClick={() => setCat(k)} className={`rounded-full border px-4 py-1.5 text-sm font-medium ${cat === k ? "border-brand-500 bg-brand-50 text-brand-700" : "border-ink/10 bg-surface"}`}>{v}</button>
           ))}
         </div>
         <ErrorBox error={error} />
         {loading ? <Spinner /> : (
           <div className="grid gap-4 md:grid-cols-2">
             {list.map((s) => (
-              <label key={s.id} className={`card flex cursor-pointer gap-4 p-5 transition ${picked.includes(s.id) ? "border-brand-500 ring-4 ring-brand-500/10" : "hover:border-slate-300"}`}>
-                <input type="checkbox" checked={picked.includes(s.id)} onChange={() => toggle(s.id)} className="mt-1 h-5 w-5 accent-emerald-500" />
+              <label key={s.id} className={`card flex cursor-pointer gap-4 p-5 transition ${picked.includes(s.id) ? "border-brand-500 ring-4 ring-brand-500/10" : "hover:border-ink/25"}`}>
+                <input type="checkbox" checked={picked.includes(s.id)} onChange={() => toggle(s.id)} className="mt-1 h-5 w-5 accent-[#2340E6]" />
                 <div>
                   <div className="flex flex-wrap items-center gap-3"><h3 className="font-bold">{s.title}</h3><Severity value={s.severity} /></div>
-                  <p className="mt-1 text-sm text-slate-600">{s.description}</p>
+                  <p className="mt-1 text-sm text-ink/65">{s.description}</p>
                   <p className="mt-2 flex gap-1.5 text-sm text-brand-800"><Lightbulb size={16} className="mt-0.5 shrink-0" />{s.advice}</p>
                 </div>
               </label>

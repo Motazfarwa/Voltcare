@@ -1,33 +1,46 @@
+import { useRef } from "react";
 import { Link } from "react-router-dom";
-import { ShieldCheck, ShoppingBag } from "lucide-react";
+import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
+import { Plus } from "lucide-react";
 import { useCart } from "../context/CartContext";
 import { CATEGORY, eur } from "../lib/format";
+import { ProductArt } from "./ui";
 
-const ICON = { hv_pack_reconditioned: "♻️", hv_pack_new: "🔋", hv_module: "🧩", battery_12v: "🔌", charger: "⚡", accessory: "🧰" };
-
+/** Product card with a subtle 3D tilt toward the pointer. */
 export default function ProductCard({ p }) {
   const { add } = useCart();
-  const discount = p.compare_at_price ? Math.round((1 - p.price / p.compare_at_price) * 100) : 0;
+  const ref = useRef(null);
+  const mx = useMotionValue(0.5), my = useMotionValue(0.5);
+  const rx = useSpring(useTransform(my, [0, 1], [6, -6]), { stiffness: 150, damping: 15 });
+  const ry = useSpring(useTransform(mx, [0, 1], [-6, 6]), { stiffness: 150, damping: 15 });
+  const onMove = (e) => {
+    const r = ref.current.getBoundingClientRect();
+    mx.set((e.clientX - r.left) / r.width); my.set((e.clientY - r.top) / r.height);
+  };
   return (
-    <div className="card group flex flex-col overflow-hidden transition hover:-translate-y-1 hover:shadow-soft">
-      <Link to={`/boutique/${p.slug}`} className="relative grid h-40 place-items-center bg-gradient-to-br from-slate-50 to-brand-50 text-6xl">
-        <span className="transition group-hover:scale-110">{ICON[p.category] || "🔋"}</span>
-        {discount > 0 && <span className="absolute left-3 top-3 rounded-full bg-rose-500 px-2 py-0.5 text-xs font-bold text-white">-{discount}%</span>}
-        {p.stock <= 3 && p.stock > 0 && <span className="absolute right-3 top-3 rounded-full bg-amber-100 px-2 py-0.5 text-xs font-semibold text-amber-700">Plus que {p.stock}</span>}
+    <motion.article ref={ref} onMouseMove={onMove} onMouseLeave={() => { mx.set(0.5); my.set(0.5); }}
+      style={{ rotateX: rx, rotateY: ry, transformPerspective: 900 }}
+      className="group flex h-full flex-col rounded-panel bg-surface p-2 shadow-soft ring-1 ring-ink/[.06] transition-shadow duration-500 hover:shadow-lift">
+      <Link to={`/boutique/${p.slug}`} className="relative block overflow-hidden rounded-[22px] bg-fog px-10 py-10" tabIndex={-1} aria-hidden="true">
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_120%,rgb(var(--brand-600)/.14),transparent_60%)] opacity-60 transition-opacity duration-500 group-hover:opacity-100" />
+        <ProductArt category={p.category} className="relative mx-auto h-32 w-full transition-transform duration-500 group-hover:scale-[1.06]" />
+        {p.stock <= 3 && p.stock > 0 && <span className="absolute left-4 top-4 rounded-full bg-volt/15 px-3 py-1 text-[12px] font-semibold text-volt ring-1 ring-volt/30">Plus que {p.stock} en stock</span>}
       </Link>
-      <div className="flex flex-1 flex-col p-4">
-        <span className="text-xs font-semibold uppercase tracking-wide text-brand-600">{CATEGORY[p.category]}</span>
-        <Link to={`/boutique/${p.slug}`} className="mt-1 line-clamp-2 font-semibold hover:text-brand-700">{p.name}</Link>
-        <p className="mt-1 line-clamp-2 text-sm text-slate-500">{p.short_description}</p>
-        <div className="mt-2 flex items-center gap-1 text-xs text-slate-500"><ShieldCheck size={14} className="text-brand-500" /> Garantie {p.warranty_months} mois · {p.voltage}</div>
-        <div className="mt-auto flex items-end justify-between pt-4">
-          <div>
-            <div className="text-xl font-extrabold">{eur(p.price)}</div>
-            {p.compare_at_price && <div className="text-xs text-slate-400 line-through">{eur(p.compare_at_price)}</div>}
-          </div>
-          <button disabled={p.stock < 1} onClick={() => add(p)} className="btn-primary px-3 py-2"><ShoppingBag size={16} /> {p.stock < 1 ? "Épuisé" : "Ajouter"}</button>
+      <div className="flex flex-1 flex-col px-4 pb-4 pt-5">
+        <p className="text-[13px] text-ink/45">{CATEGORY[p.category]}</p>
+        <h3 className="mt-1.5 font-sans text-[18px] font-bold leading-snug tracking-[-0.01em]">
+          <Link to={`/boutique/${p.slug}`} className="transition-colors hover:text-brand-600">{p.name}</Link>
+        </h3>
+        <p className="mt-2 line-clamp-2 text-[14px] leading-relaxed text-ink/55">{p.short_description}</p>
+        <div className="mt-auto flex items-center justify-between gap-3 pt-6">
+          <p className="num font-display text-[20px] font-semibold">
+            {eur(p.price)}
+            {p.compare_at_price && <span className="ml-2 font-sans text-[13px] font-normal text-ink/35 line-through">{eur(p.compare_at_price)}</span>}
+          </p>
+          <button disabled={p.stock < 1} onClick={() => add(p)} aria-label="Ajouter au panier"
+            className="btn-primary h-11 gap-1.5 px-4 py-0 text-[14px]">{p.stock < 1 ? "Épuisé" : <><Plus size={16} />Ajouter</>}</button>
         </div>
       </div>
-    </div>
+    </motion.article>
   );
 }

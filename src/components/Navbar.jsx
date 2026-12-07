@@ -1,10 +1,11 @@
-import { useState } from "react";
-import { Link, NavLink } from "react-router-dom";
-import { ArrowRight, Car, Menu, Phone, ShoppingBag, X } from "lucide-react";
+import { useEffect, useState } from "react";
+import { Link, NavLink, useLocation } from "react-router-dom";
+import { AnimatePresence, motion } from "framer-motion";
+import { Car, Menu, Phone, ShoppingBag, X } from "lucide-react";
 import { Logo } from "./ui";
 import { useCart } from "../context/CartContext";
 import { useVehicle } from "../context/VehicleContext";
-import { PHONE_HREF } from "../lib/format";
+import { PHONE, PHONE_HREF } from "../lib/format";
 
 const LINKS = [
   ["/services", "Services"],
@@ -18,52 +19,75 @@ const LINKS = [
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const { count, setOpen: openCart } = useCart();
   const { vehicle, openSelector } = useVehicle();
+  const { pathname } = useLocation();
+
+  useEffect(() => {
+    const on = () => setScrolled(window.scrollY > 20);
+    on();
+    window.addEventListener("scroll", on, { passive: true });
+    return () => window.removeEventListener("scroll", on);
+  }, []);
+  useEffect(() => setOpen(false), [pathname]);
+  const onDark = pathname === "/" && !scrolled && !open; // over the home page photo
 
   return (
-    <header className="sticky top-0 z-40 border-b border-slate-200/70 bg-white/80 backdrop-blur">
-      <div className="container-x flex h-16 items-center gap-4">
-        <Link to="/" onClick={() => setOpen(false)}><Logo /></Link>
+    <header className={`fixed inset-x-0 top-0 z-50 px-3 pt-3 transition-colors duration-500 ${onDark ? "text-white" : "text-ink"}`}>
+      <div className={`mx-auto flex h-14 max-w-6xl items-center gap-3 rounded-full px-3 pl-5 transition-all duration-500 ${scrolled ? "glass shadow-lift" : "bg-transparent"}`}>
+        <Link to="/" aria-label="Accueil"><Logo /></Link>
 
-        <nav className="ml-4 hidden items-center gap-0.5 lg:flex">
+        <nav className="relative mx-auto hidden items-center lg:flex" aria-label="Navigation principale">
           {LINKS.map(([to, label]) => (
-            <NavLink key={to} to={to}
-              className={({ isActive }) => `whitespace-nowrap rounded-lg px-2.5 py-2 text-sm font-medium transition ${isActive ? "text-brand-700" : "text-slate-600 hover:text-ink"}`}>
-              {label}
+            <NavLink key={to} to={to} className={({ isActive }) => `relative whitespace-nowrap px-3.5 py-2 text-[14px] font-medium transition-colors ${onDark ? (isActive ? "text-white" : "text-white/70 hover:text-white") : isActive ? "text-ink" : "text-ink/55 hover:text-ink"}`}>
+              {({ isActive }) => (
+                <>
+                  {isActive && <motion.span layoutId="nav-pill" className={`absolute inset-0 rounded-full ${onDark ? "bg-white/15 ring-1 ring-white/20" : "bg-ink/[.08] ring-1 ring-ink/10"}`} transition={{ type: "spring", stiffness: 380, damping: 32 }} />}
+                  <span className="relative">{label}</span>
+                </>
+              )}
             </NavLink>
           ))}
         </nav>
 
-        <div className="ml-auto flex items-center gap-2">
-          <button onClick={openSelector} title="Mon véhicule"
-            className="hidden items-center gap-2 whitespace-nowrap rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm font-medium hover:border-brand-500 md:flex xl:flex">
-            <Car size={16} className="text-brand-600" />
-            <span className="max-w-[120px] truncate">{vehicle ? vehicle.label : "Mon véhicule"}</span>
+        <div className="ml-auto flex items-center gap-1 lg:ml-0">
+          <button onClick={openSelector} className="hidden items-center gap-2 whitespace-nowrap rounded-full px-3.5 py-2 text-[14px] font-medium opacity-75 hover:opacity-100 md:flex">
+            <Car size={16} /><span className="max-w-[130px] truncate">{vehicle ? vehicle.label : "Mon véhicule"}</span>
           </button>
-          <a href={PHONE_HREF} className="btn-ghost hidden px-3 py-2 2xl:inline-flex"><Phone size={16} /> Appeler</a>
-          <button onClick={() => openCart(true)} className="relative rounded-xl border border-slate-200 bg-white p-2.5 hover:border-brand-500" aria-label="Panier">
+          <button onClick={() => openCart(true)} className="relative rounded-full p-2.5 opacity-75 hover:opacity-100" aria-label={`Panier, ${count} article${count > 1 ? "s" : ""}`}>
             <ShoppingBag size={18} />
-            {count > 0 && <span className="absolute -right-1.5 -top-1.5 grid h-5 min-w-5 place-items-center rounded-full bg-brand-500 px-1 text-[11px] font-bold text-white">{count}</span>}
+            <AnimatePresence>
+              {count > 0 && (
+                <motion.span key={count} initial={{ scale: 0 }} animate={{ scale: 1 }} exit={{ scale: 0 }}
+                  className="num absolute right-0.5 top-0.5 grid h-[18px] min-w-[18px] place-items-center rounded-full bg-charge px-1 text-[10px] font-bold text-white">{count}</motion.span>
+              )}
+            </AnimatePresence>
           </button>
-          <Link to="/diagnostic" className="btn-primary hidden px-4 py-2.5 sm:inline-flex">Diagnostic gratuit <ArrowRight size={16} /></Link>
-          <button className="rounded-xl p-2 lg:hidden" onClick={() => setOpen(!open)} aria-label="Menu">{open ? <X /> : <Menu />}</button>
+          <a href={PHONE_HREF} className="hidden items-center gap-2 whitespace-nowrap rounded-full px-3 py-2 text-[14px] font-semibold opacity-80 hover:opacity-100 2xl:flex" aria-label={`Appeler le ${PHONE}`}>
+            <Phone size={15} /><span className="num">{PHONE}</span>
+          </a>
+          <Link to="/diagnostic" className="btn-primary hidden px-4 py-2 text-[14px] sm:inline-flex">Diagnostic gratuit</Link>
+          <button className="rounded-full p-2 lg:hidden" onClick={() => setOpen(!open)} aria-label="Menu" aria-expanded={open}>{open ? <X /> : <Menu />}</button>
         </div>
       </div>
 
-      {open && (
-        <nav className="border-t border-slate-200 bg-white lg:hidden">
-          <div className="container-x grid gap-1 py-3">
-            {LINKS.map(([to, label]) => (
-              <NavLink key={to} to={to} onClick={() => setOpen(false)} className="rounded-lg px-3 py-2.5 font-medium hover:bg-slate-50">{label}</NavLink>
+      <AnimatePresence>
+        {open && (
+          <motion.nav initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }}
+            className="glass mx-auto mt-2 max-w-6xl rounded-3xl p-5 text-ink lg:hidden">
+            {LINKS.map(([to, label], i) => (
+              <motion.div key={to} initial={{ opacity: 0, x: -10 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: i * 0.04 }}>
+                <NavLink to={to} className="block py-2.5 font-display text-[22px] font-semibold">{label}</NavLink>
+              </motion.div>
             ))}
-            <button onClick={() => { setOpen(false); openSelector(); }} className="rounded-lg px-3 py-2.5 text-left font-medium hover:bg-slate-50">
-              🚗 {vehicle ? vehicle.label : "Choisir mon véhicule"}
+            <button onClick={() => { setOpen(false); openSelector(); }} className="py-3 text-left text-[16px] text-ink/60">
+              {vehicle ? `Mon véhicule : ${vehicle.label}` : "Choisir mon véhicule"}
             </button>
-            <Link to="/diagnostic" onClick={() => setOpen(false)} className="btn-primary mt-2">Diagnostic gratuit</Link>
-          </div>
-        </nav>
-      )}
+            <Link to="/diagnostic" className="btn-primary mt-3 w-full py-3.5">Diagnostic gratuit</Link>
+          </motion.nav>
+        )}
+      </AnimatePresence>
     </header>
   );
 }

@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { CheckCircle2 } from "lucide-react";
 import { api } from "../lib/api";
@@ -21,6 +21,8 @@ export default function Checkout() {
   const [order, setOrder] = useState(null);
   const set = (k) => (e) => setForm({ ...form, [k]: e.target.value });
 
+  useEffect(() => { if (order) window.scrollTo({ top: 0 }); }, [order]);
+
   const fee = form.delivery_method === "installation" ? INSTALL_FEE : 0;
 
   const submit = async (e) => {
@@ -34,17 +36,17 @@ export default function Checkout() {
   if (order) {
     return (
       <section className="container-x max-w-xl py-20 text-center">
-        <CheckCircle2 size={56} className="mx-auto text-brand-500" />
-        <h1 className="mt-4 text-3xl font-extrabold">Merci, commande enregistrée !</h1>
-        <p className="mt-2 text-slate-600">Référence <b>{order.reference}</b> · total {eur(order.total)}</p>
-        <p className="mt-2 text-slate-600">Un conseiller vous contacte pour confirmer la compatibilité et planifier {order.delivery_method === "installation" ? "la pose" : "l'envoi"}.</p>
+        <CheckCircle2 size={56} className="mx-auto text-brand-600" />
+        <h1 className="mt-4 text-3xl font-semibold">Merci, commande enregistrée !</h1>
+        <p className="mt-2 text-ink/65">Référence <b>{order.reference}</b> · total {eur(order.total)}</p>
+        <p className="mt-2 text-ink/65">Un conseiller vous contacte pour confirmer la compatibilité et planifier {order.delivery_method === "installation" ? "la pose" : "l'envoi"}.</p>
         <Link to={`/suivi-commande?ref=${order.reference}`} className="btn-primary mt-6">Suivre ma commande</Link>
       </section>
     );
   }
 
   if (!items.length) {
-    return <section className="container-x py-20 text-center"><p className="text-slate-600">Votre panier est vide.</p><Link to="/boutique" className="btn-primary mt-4">Voir la boutique</Link></section>;
+    return <section className="container-x py-20 text-center"><p className="text-ink/65">Votre panier est vide.</p><Link to="/boutique" className="btn-primary mt-4">Voir la boutique</Link></section>;
   }
 
   return (
@@ -65,16 +67,16 @@ export default function Checkout() {
             <h2 className="text-lg font-bold">Livraison & pose</h2>
             <div className="mt-4 grid gap-3 sm:grid-cols-3">
               {DELIVERY.map(([v, t, d]) => (
-                <label key={v} className={`cursor-pointer rounded-xl border p-4 ${form.delivery_method === v ? "border-brand-500 bg-brand-50" : "border-slate-200"}`}>
+                <label key={v} className={`cursor-pointer rounded-xl border p-4 ${form.delivery_method === v ? "border-brand-500 bg-brand-50" : "border-ink/10"}`}>
                   <input type="radio" name="dm" className="sr-only" checked={form.delivery_method === v} onChange={() => setForm({ ...form, delivery_method: v })} />
-                  <div className="font-semibold">{t}</div><div className="text-xs text-slate-500">{d}</div>
+                  <div className="font-semibold">{t}</div><div className="text-xs text-ink/55">{d}</div>
                 </label>
               ))}
             </div>
             <h2 className="mt-6 text-lg font-bold">Paiement</h2>
             <div className="mt-3 grid gap-3 sm:grid-cols-2">
               {[["on_site", "Sur place (CB / espèces)"], ["transfer", "Virement bancaire"]].map(([v, t]) => (
-                <label key={v} className={`cursor-pointer rounded-xl border p-4 font-semibold ${form.payment_method === v ? "border-brand-500 bg-brand-50" : "border-slate-200"}`}>
+                <label key={v} className={`cursor-pointer rounded-xl border p-4 font-semibold ${form.payment_method === v ? "border-brand-500 bg-brand-50" : "border-ink/10"}`}>
                   <input type="radio" name="pm" className="sr-only" checked={form.payment_method === v} onChange={() => setForm({ ...form, payment_method: v })} />{t}
                 </label>
               ))}
@@ -88,14 +90,14 @@ export default function Checkout() {
           <ul className="mt-4 space-y-3 text-sm">
             {items.map((i) => <li key={i.id} className="flex justify-between gap-3"><span>{i.qty} × {i.name}</span><b>{eur(i.qty * i.price)}</b></li>)}
           </ul>
-          <div className="mt-4 space-y-1 border-t border-slate-200 pt-4 text-sm">
+          <div className="mt-4 space-y-1 border-t border-ink/10 pt-4 text-sm">
             <div className="flex justify-between"><span>Sous-total</span><span>{eur(subtotal)}</span></div>
             <div className="flex justify-between"><span>Pose</span><span>{fee ? eur(fee) : "—"}</span></div>
-            <div className="flex justify-between pt-2 text-lg font-extrabold"><span>Total</span><span>{eur(subtotal + fee)}</span></div>
+            <div className="flex justify-between pt-2 text-lg font-semibold"><span>Total</span><span>{eur(subtotal + fee)}</span></div>
           </div>
           <div className="mt-4"><ErrorBox error={error} /></div>
           <button className="btn-primary mt-4 w-full" disabled={busy}>{busy ? "Envoi…" : "Confirmer la commande"}</button>
-          <p className="mt-3 text-center text-xs text-slate-500">Aucun paiement en ligne : vous réglez après confirmation de compatibilité.</p>
+          <p className="mt-3 text-center text-xs text-ink/55">Aucun paiement en ligne : vous réglez après confirmation de compatibilité.</p>
         </aside>
       </form>
     </>

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Bot, Mic, MicOff, Send, Volume2, VolumeX, X } from "lucide-react";
 import { api } from "../lib/api";
+import { SITE } from "../site/config";
 import { PHONE, PHONE_HREF } from "../lib/format";
 
 /**
@@ -26,6 +27,13 @@ export default function AIAssistant() {
   const endRef = useRef(null);
 
   useEffect(() => { endRef.current?.scrollIntoView({ behavior: "smooth" }); }, [msgs, busy]);
+  // any page can open the chat: window.dispatchEvent(new Event("open-assistant"))
+  const startRef = useRef(null);
+  useEffect(() => {
+    const on = () => startRef.current?.();
+    window.addEventListener("open-assistant", on);
+    return () => window.removeEventListener("open-assistant", on);
+  }, []);
 
   const speak = (t) => {
     if (!voice || !window.speechSynthesis) return;
@@ -46,6 +54,7 @@ export default function AIAssistant() {
     } catch (e) { setError(e.message); }
     finally { setBusy(false); }
   };
+  startRef.current = start;
 
   const send = async (value) => {
     const content = (value ?? text).trim();
@@ -88,34 +97,34 @@ export default function AIAssistant() {
   return (
     <>
       {!open && (
-        <button onClick={start} className="fixed bottom-5 right-5 z-40 flex items-center gap-2 rounded-full bg-gradient-to-r from-brand-700 to-brand-500 py-3 pl-3 pr-5 font-semibold text-white shadow-soft transition hover:scale-105">
-          <span className="relative grid h-9 w-9 place-items-center rounded-full bg-white/20">
-            <Bot size={20} /><span className="absolute right-0 top-0 h-2.5 w-2.5 rounded-full bg-emerald-300 animate-pulse2" />
+        <button onClick={start} className="fixed bottom-[92px] right-4 z-40 flex items-center gap-2 lg:bottom-5 lg:right-5 rounded-full bg-surface/80 py-2.5 pl-2.5 pr-2.5 font-semibold text-ink shadow-glow sm:pr-5 ring-1 ring-brand-500/40 backdrop-blur-xl transition hover:-translate-y-0.5">
+          <span className="relative grid h-9 w-9 place-items-center rounded-full bg-gradient-to-br from-brand-600 to-charge text-white">
+            <Bot size={20} /><span className="absolute right-0 top-0 h-2.5 w-2.5 rounded-full bg-volt animate-pulse2" />
           </span>
-          Assistant IA
+          <span className="hidden sm:inline">Assistant IA</span>
         </button>
       )}
 
       {open && (
-        <div className="fixed bottom-4 right-4 z-50 flex h-[560px] max-h-[85vh] w-[calc(100vw-2rem)] max-w-sm flex-col overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-2xl animate-fade-up">
-          <div className="flex items-center gap-3 bg-gradient-to-r from-brand-700 to-brand-500 p-4 text-white">
-            <div className="grid h-10 w-10 place-items-center rounded-full bg-white/20"><Bot size={20} /></div>
+        <div className="fixed bottom-4 right-4 z-50 flex h-[560px] max-h-[85vh] w-[calc(100vw-2rem)] max-w-sm flex-col overflow-hidden rounded-3xl bg-surface shadow-lift ring-1 ring-ink/10 animate-fade-up">
+          <div className="flex items-center gap-3 border-b border-ink/10 bg-surface p-4 text-ink">
+            <div className="grid h-10 w-10 place-items-center rounded-full bg-gradient-to-br from-brand-600 to-charge text-white"><Bot size={20} /></div>
             <div className="flex-1">
-              <div className="font-semibold">Assistant VoltCare</div>
+              <div className="font-semibold">{SITE.assistant}</div>
               <div className="text-xs opacity-90">IA · répond 24h/24 · transmet à un conseiller</div>
             </div>
-            <button onClick={() => setVoice(!voice)} title="Réponses vocales" className="rounded-lg p-1.5 hover:bg-white/15">{voice ? <Volume2 size={18} /> : <VolumeX size={18} />}</button>
-            <button onClick={close} className="rounded-lg p-1.5 hover:bg-white/15" aria-label="Fermer"><X size={18} /></button>
+            <button onClick={() => setVoice(!voice)} title="Réponses vocales" className="rounded-lg p-1.5 hover:bg-ink/10">{voice ? <Volume2 size={18} /> : <VolumeX size={18} />}</button>
+            <button onClick={close} className="rounded-lg p-1.5 hover:bg-ink/10" aria-label="Fermer"><X size={18} /></button>
           </div>
 
-          <div className="flex-1 space-y-3 overflow-y-auto bg-slate-50 p-4">
+          <div className="flex-1 space-y-3 overflow-y-auto bg-fog p-4">
             {msgs.map((m, i) => (
               <div key={i} className={`flex ${m.role === "caller" ? "justify-end" : ""}`}>
-                <div className={`max-w-[85%] rounded-2xl px-4 py-2.5 text-sm leading-6 ${m.role === "caller" ? "rounded-br-sm bg-brand-700 text-white" : "rounded-bl-sm border border-slate-200 bg-white"}`}>{m.content}</div>
+                <div className={`max-w-[85%] rounded-2xl px-4 py-2.5 whitespace-pre-line text-sm leading-6 ${m.role === "caller" ? "rounded-br-sm bg-brand-600 text-white" : "rounded-bl-sm bg-fog ring-1 ring-ink/10"}`}>{m.content}</div>
               </div>
             ))}
-            {busy && <div className="flex gap-1 px-2">{[0, 1, 2].map((i) => <span key={i} className="h-2 w-2 animate-bounce rounded-full bg-slate-400" style={{ animationDelay: `${i * 120}ms` }} />)}</div>}
-            {error && <div className="rounded-xl bg-rose-50 p-3 text-xs text-rose-700">{error}</div>}
+            {busy && <div className="flex gap-1 px-2">{[0, 1, 2].map((i) => <span key={i} className="h-2 w-2 animate-bounce rounded-full bg-ink/40" style={{ animationDelay: `${i * 120}ms` }} />)}</div>}
+            {error && <div className="rounded-xl bg-alert/5 p-3 text-xs text-alert">{error}</div>}
             {ended && (
               <div className="rounded-xl bg-brand-50 p-3 text-center text-xs text-brand-800">
                 Conversation terminée — un conseiller a reçu votre demande.
@@ -125,10 +134,10 @@ export default function AIAssistant() {
             <div ref={endRef} />
           </div>
 
-          <form onSubmit={(e) => { e.preventDefault(); send(); }} className="flex items-center gap-2 border-t border-slate-200 p-3">
+          <form onSubmit={(e) => { e.preventDefault(); send(); }} className="flex items-center gap-2 border-t border-ink/10 p-3">
             {SR && (
               <button type="button" onClick={toggleMic} disabled={ended} title="Parler"
-                className={`rounded-xl p-2.5 ${listening ? "bg-rose-500 text-white animate-pulse" : "bg-slate-100 text-slate-600"}`}>
+                className={`rounded-xl p-2.5 ${listening ? "bg-alert/50 text-white animate-pulse" : "bg-fog text-ink/65"}`}>
                 {listening ? <MicOff size={18} /> : <Mic size={18} />}
               </button>
             )}
@@ -136,7 +145,7 @@ export default function AIAssistant() {
               onChange={(e) => setText(e.target.value)} disabled={ended || !sid} />
             <button className="btn-primary p-2.5" disabled={!text.trim() || busy || ended} aria-label="Envoyer"><Send size={18} /></button>
           </form>
-          <a href={PHONE_HREF} className="border-t border-slate-100 py-2 text-center text-xs text-slate-500 hover:text-brand-700">Préférez le téléphone ? {PHONE}</a>
+          <a href={PHONE_HREF} className="border-t border-ink/5 py-2 text-center text-xs text-ink/55 hover:text-brand-700">Préférez le téléphone ? {PHONE}</a>
         </div>
       )}
     </>

@@ -27,37 +27,37 @@ export default function DiagnosticResult() {
 
   return (
     <section className="container-x py-12">
-      <div className="text-sm text-slate-500">Diagnostic n° <b>{d.reference}</b></div>
+      <div className="text-sm text-ink/55">Diagnostic n° <b>{d.reference}</b></div>
       <div className="mt-4 grid gap-6 lg:grid-cols-3">
         <div className="card p-8 lg:col-span-2">
           <div className="flex flex-col items-center gap-8 sm:flex-row">
             <HealthGauge score={d.health_score} color={v.ring} />
             <div className="flex-1">
               <span className={`inline-block rounded-full px-3 py-1 text-sm font-bold ${v.bg} ${v.color}`}>{v.label}</span>
-              {d.vehicle_model && <h1 className="mt-3 text-2xl font-extrabold">{d.vehicle_model.name} {d.vehicle_year && `· ${d.vehicle_year}`}</h1>}
-              <p className="mt-2 text-slate-600">Service recommandé : <b>{SERVICE[d.recommended_service]}</b></p>
-              <div className="mt-4 rounded-2xl bg-slate-50 p-4">
-                <div className="text-xs text-slate-500">Estimation indicative</div>
-                <div className="text-2xl font-extrabold">{d.estimate_max === 0 ? "Aucun frais" : `${eur(d.estimate_min)} – ${eur(d.estimate_max)}`}</div>
-                <div className="text-xs text-slate-500">Prix définitif après mesure en atelier (diagnostic gratuit).</div>
+              {d.vehicle_model && <h1 className="mt-3 text-2xl font-semibold">{d.vehicle_model.name} {d.vehicle_year && `· ${d.vehicle_year}`}</h1>}
+              <p className="mt-2 text-ink/65">Service recommandé : <b>{SERVICE[d.recommended_service]}</b></p>
+              <div className="mt-4 rounded-2xl bg-fog p-4">
+                <div className="text-xs text-ink/55">Estimation indicative</div>
+                <div className="text-2xl font-semibold">{d.estimate_max === 0 ? "Aucun frais" : `${eur(d.estimate_min)} – ${eur(d.estimate_max)}`}</div>
+                <div className="text-xs text-ink/55">Prix définitif après mesure en atelier (diagnostic gratuit).</div>
               </div>
             </div>
           </div>
           <h2 className="mt-8 flex items-center gap-2 font-bold"><Info size={18} className="text-brand-600" /> Pourquoi ce score ?</h2>
-          <ul className="mt-3 space-y-2 text-sm text-slate-700">{d.explanation.map((x) => <li key={x} className="rounded-xl bg-slate-50 px-4 py-2.5">{x}</li>)}</ul>
+          <ul className="mt-3 space-y-2 text-sm text-ink/80">{d.explanation.map((x) => <li key={x} className="rounded-xl bg-fog px-4 py-2.5">{x}</li>)}</ul>
         </div>
 
         <div className="card p-6">
           {sent || d.phone ? (
             <div className="text-center">
-              <CheckCircle2 className="mx-auto text-brand-500" size={44} />
+              <CheckCircle2 className="mx-auto text-brand-600" size={44} />
               <h2 className="mt-3 text-xl font-bold">Demande enregistrée</h2>
-              <p className="mt-2 text-sm text-slate-600">Un conseiller vous rappelle rapidement pour fixer votre diagnostic gratuit.</p>
+              <p className="mt-2 text-sm text-ink/65">Un conseiller vous rappelle rapidement pour fixer votre diagnostic gratuit.</p>
             </div>
           ) : (
             <form onSubmit={submit} className="space-y-3">
               <h2 className="text-xl font-bold">Réserver mon diagnostic gratuit</h2>
-              <p className="text-sm text-slate-500">Nous vous rappelons pour fixer un créneau.</p>
+              <p className="text-sm text-ink/55">Nous vous rappelons pour fixer un créneau.</p>
               <input required className="input" placeholder="Nom complet" value={form.customer_name} onChange={(e) => setForm({ ...form, customer_name: e.target.value })} />
               <input required type="email" className="input" placeholder="Email" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} />
               <input required className="input" placeholder="Téléphone" value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} />
@@ -72,7 +72,7 @@ export default function DiagnosticResult() {
 
       {d.recommended_products?.length > 0 && (
         <>
-          <h2 className="mt-14 text-2xl font-extrabold">Solutions adaptées</h2>
+          <h2 className="mt-14 text-2xl font-semibold">Solutions adaptées</h2>
           <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{d.recommended_products.map((p) => <ProductCard key={p.id} p={p} />)}</div>
         </>
       )}

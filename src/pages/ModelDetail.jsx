@@ -29,16 +29,16 @@ export default function ModelDetail() {
   ];
   return (
     <section className="container-x py-12">
-      <Link to="/modeles" className="text-sm text-slate-500 hover:text-brand-700">← Tous les modèles</Link>
+      <Link to="/modeles" className="text-sm text-ink/55 hover:text-brand-700">← Tous les modèles</Link>
       <div className="mt-4 grid items-center gap-8 lg:grid-cols-2">
-        <div className="card bg-gradient-to-br from-brand-50 to-white p-10"><CarIllustration body={m.body_type} className="w-full" /></div>
+        <div className="card bg-surface p-10"><CarIllustration body={m.body_type} className="w-full" /></div>
         <div>
           <span className="chip">{POWERTRAIN[m.powertrain]}</span>
-          <h1 className="mt-3 text-4xl font-extrabold">{m.brand.name} {m.name}</h1>
-          <p className="mt-2 text-slate-600">{m.body_type} · batterie {m.battery_chemistry}</p>
+          <h1 className="mt-3 text-4xl font-semibold">{m.brand.name} {m.name}</h1>
+          <p className="mt-2 text-ink/65">{m.body_type} · batterie {m.battery_chemistry}</p>
           <div className="mt-6 grid grid-cols-2 gap-3">
             {specs.map(([Icon, l, v]) => (
-              <div key={l} className="card p-4"><Icon size={18} className="text-brand-600" /><div className="mt-2 text-xs text-slate-500">{l}</div><div className="font-bold">{v}</div></div>
+              <div key={l} className="card p-4"><Icon size={18} className="text-brand-600" /><div className="mt-2 text-xs text-ink/55">{l}</div><div className="font-bold">{v}</div></div>
             ))}
           </div>
           <div className="mt-6 flex flex-wrap gap-3">
@@ -49,7 +49,7 @@ export default function ModelDetail() {
       </div>
       {products.length > 0 && (
         <>
-          <h2 className="mt-16 text-2xl font-extrabold">Produits compatibles</h2>
+          <h2 className="mt-16 text-2xl font-semibold">Produits compatibles</h2>
           <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{products.map((p) => <ProductCard key={p.id} p={p} />)}</div>
         </>
       )}
