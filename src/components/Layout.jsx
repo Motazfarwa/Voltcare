@@ -12,7 +12,7 @@ import AIAssistant from "./AIAssistant";
 function useSmoothScroll() {
   useEffect(() => {
     const reduce = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
-    if (reduce || navigator.webdriver) return; // keep native scroll for accessibility and automated tests
+        if (reduce || navigator.webdriver || window.matchMedia?.("(pointer: coarse)").matches) return; // keep native scroll for accessibility and automated tests
     const lenis = new Lenis({ duration: 1.1, smoothWheel: true });
     let id;
     const raf = (t) => { lenis.raf(t); id = requestAnimationFrame(raf); };
@@ -66,9 +66,9 @@ export default function Layout() {
       <AnimatePresence mode="wait" initial={false}>
         <motion.main key={location.pathname} className="relative z-10 flex-1"
           style={{ paddingTop: location.pathname === "/" ? 0 : "var(--header-h)" }}
-          initial={{ opacity: 0, y: 18, filter: "blur(6px)" }}
-          animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-          exit={{ opacity: 0, y: -12, filter: "blur(6px)" }}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
           transition={{ duration: 0.45, ease: [0.2, 0.7, 0.2, 1] }}>
           {outlet}
         </motion.main>
