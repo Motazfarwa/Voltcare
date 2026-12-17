@@ -62,3 +62,17 @@
   0%, 100% { transform: scaleY(.25); }
   50% { transform: scaleY(1); }
 }
+/* Phones (iPhone Safari): turn off the heaviest visual effects so the page can be drawn smoothly */
+@media (hover: none) and (pointer: coarse) {
+  *, *::before, *::after {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+  [class^="blur-["], [class*=" blur-["], .blur-3xl {
+    display: none !important;
+  }
+  [style*="energy"], [style*="weakpulse"] {
+    animation: none !important;
+  }
+}
+
