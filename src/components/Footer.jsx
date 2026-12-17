@@ -35,7 +35,6 @@ export default function Footer() {
       </div>
       <div className="container-x flex flex-wrap justify-between gap-2 border-t border-ink/[.08] py-6 text-[13px] text-ink/40">
         <span>© {new Date().getFullYear()} VoltCare</span>
-        <Link to="/admin" className="hover:text-ink">Espace gérant</Link>
       </div>
     </footer>
   );
