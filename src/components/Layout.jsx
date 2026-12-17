@@ -8,6 +8,7 @@ import { SiteNavbar as Navbar, SiteFooter as Footer } from "../site";
 import VehicleSelectorModal from "./VehicleSelectorModal";
 import CartDrawer from "./CartDrawer";
 import AIAssistant from "./AIAssistant";
+import { SITE } from "../site/config";
 
 function useSmoothScroll() {
   useEffect(() => {
@@ -50,6 +51,28 @@ function MobileBar() {
   );
 }
 
+// Un titre d'onglet par page (utile pour Google et pour la qualité des annonces).
+const PAGE_TITLES = {
+  services: "Réparation et équilibrage de batterie hybride",
+  symptomes: "Symptômes d'une batterie hybride usée",
+  "codes-defaut": "Codes défaut batterie hybride (P0A80…)",
+  modeles: "Modèles compatibles : batteries hybrides et électriques",
+  diagnostic: "Diagnostic batterie hybride en ligne",
+  boutique: "Batteries hybrides, électriques et 12 V",
+  commande: "Votre commande",
+  "suivi-commande": "Suivi de commande",
+  guides: "Guides batteries hybrides et électriques",
+  contact: "Contact",
+};
+
+function usePageTitle(pathname) {
+  useEffect(() => {
+    const section = pathname.split("/")[1] || "";
+    const label = PAGE_TITLES[section];
+    document.title = label ? `${label} | ${SITE.name}` : SITE.title;
+  }, [pathname]);
+}
+
 export default function Layout() {
   const location = useLocation();
   const outlet = useOutlet();
@@ -57,6 +80,7 @@ export default function Layout() {
   useEffect(() => {
     window.__lenis ? window.__lenis.scrollTo(0, { immediate: true }) : window.scrollTo({ top: 0 });
   }, [location.pathname]);
+  usePageTitle(location.pathname);
 
   return (
     <div className="relative flex min-h-screen flex-col overflow-x-clip pb-20 lg:pb-0">
