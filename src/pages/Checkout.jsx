@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { CheckCircle2 } from "lucide-react";
 import { api } from "../lib/api";
 import { eur } from "../lib/format";
@@ -25,11 +25,13 @@ export default function Checkout() {
 
   const fee = form.delivery_method === "installation" ? INSTALL_FEE : 0;
 
+  const navigate = useNavigate();
   const submit = async (e) => {
     e.preventDefault(); setBusy(true); setError(null);
     try {
       const o = await api.createOrder({ ...form, items: items.map((i) => ({ product_id: i.id, quantity: i.qty })) });
-      setOrder(o); clear();
+      clear();
+      navigate("/merci", { state: { kind: "commande", reference: o.reference, firstName: form.customer_name.trim().split(" ")[0], total: eur(o.total) } });
     } catch (err) { setError(err); } finally { setBusy(false); }
   };
 
