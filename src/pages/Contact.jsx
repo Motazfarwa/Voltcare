@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
+import { useNavigate } from "react-router-dom";
 import { PHOTOS } from "../site/photos";
 import { Photo } from "../site/media";
 import { Bot, CheckCircle2, Clock, Mail, Phone } from "lucide-react";
@@ -16,11 +17,15 @@ export default function Contact() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState(null);
   const [done, setDone] = useState(false);
+  const navigate = useNavigate();
   const set = (k) => (e) => setForm({ ...form, [k]: e.target.type === "checkbox" ? e.target.checked : e.target.value });
 
   const submit = async (e) => {
     e.preventDefault(); setBusy(true); setError(null);
-    try { await api.contact(form); setDone(true); } catch (err) { setError(err); } finally { setBusy(false); }
+     try {
+      await api.contact(form);
+      navigate("/merci", { state: { kind: "contact", firstName: form.name.trim().split(" ")[0], vehicle: form.vehicle } });
+    } catch (err) { setError(err); setBusy(false); }
   };
 
   return (
