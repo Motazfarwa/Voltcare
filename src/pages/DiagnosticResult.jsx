@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link, useParams } from "react-router-dom";
+import { Link, useNavigate, useParams } from "react-router-dom";
 import { CheckCircle2, Info, PhoneCall } from "lucide-react";
 import { api } from "../lib/api";
 import { useFetch } from "../lib/useFetch";
@@ -14,6 +14,7 @@ export default function DiagnosticResult() {
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState(null);
   const [sent, setSent] = useState(false);
+  const navigate = useNavigate();
 
   if (loading) return <Spinner label="Analyse de votre batterie…" />;
   if (error) return <div className="container-x py-12"><ErrorBox error={error} /></div>;
@@ -21,8 +22,10 @@ export default function DiagnosticResult() {
   const v = VERDICT[d.verdict];
   const submit = async (e) => {
     e.preventDefault(); setBusy(true); setErr(null);
-    try { setData(await api.diagnosticContact(reference, form)); setSent(true); }
-    catch (e2) { setErr(e2); } finally { setBusy(false); }
+    try {
+      await api.diagnosticContact(reference, form);
+      navigate("/merci", { state: { kind: "rappel", reference, firstName: form.customer_name.trim().split(" ")[0], vehicle: d.vehicle_model ? `${d.vehicle_model.name}${d.vehicle_year ? ` · ${d.vehicle_year}` : ""}` : "" } });
+    } catch (e2) { setErr(e2); setBusy(false); }
   };
 
   return (
