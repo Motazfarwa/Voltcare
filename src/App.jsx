@@ -18,6 +18,7 @@ import OrderTracking from "./pages/OrderTracking";
 import Guides from "./pages/Guides";
 import GuideDetail from "./pages/GuideDetail";
 import Contact from "./pages/Contact";
+import Thanks from "./pages/Thanks";
 import NotFound from "./pages/NotFound";
 import Login from "./pages/admin/Login";
 import AdminLayout from "./pages/admin/AdminLayout";
@@ -65,6 +66,7 @@ export default function App() {
         <Route path="guides" element={<Guides />} />
         <Route path="guides/:slug" element={<GuideDetail />} />
         <Route path="contact" element={<Contact />} />
+        <Route path="merci" element={<Thanks />} />
         <Route path="*" element={<NotFound />} />
       </Route>
 
