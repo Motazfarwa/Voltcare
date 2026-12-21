@@ -8,6 +8,7 @@ import { SiteNavbar as Navbar, SiteFooter as Footer } from "../site";
 import VehicleSelectorModal from "./VehicleSelectorModal";
 import CartDrawer from "./CartDrawer";
 import AIAssistant from "./AIAssistant";
+import CookieBanner from "./CookieBanner";
 import { SITE } from "../site/config";
 
 function useSmoothScroll() {
@@ -101,6 +102,7 @@ export default function Layout() {
       <VehicleSelectorModal />
       <CartDrawer />
       <AIAssistant />
+      <CookieBanner />
       {!location.pathname.startsWith("/commande") && <MobileBar />}
     </div>
   );
