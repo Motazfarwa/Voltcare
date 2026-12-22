@@ -159,7 +159,7 @@ function Hero() {
             </motion.p>
             <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, ease: EASE, delay: 0.75 }}
               className="mt-9 flex flex-wrap items-center gap-3">
-              <Magnetic><button onClick={openSelector} className="btn-primary px-7 py-4 text-[16px]">Diagnostic gratuit <ArrowRight size={18} /></button></Magnetic>
+              <Magnetic><Link to="/diagnostic" className="btn-primary px-7 py-4 text-[16px]">Demander un devis <ArrowRight size={18} /></Link></Magnetic>
               <a href={PHONE_HREF} className="btn bg-white/10 px-6 py-4 text-[16px] text-white ring-1 ring-white/25 backdrop-blur-md hover:-translate-y-0.5 hover:bg-white/20">
                 <Phone size={17} /><span className="num">{PHONE}</span>
               </a>
