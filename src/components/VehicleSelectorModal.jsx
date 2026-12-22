@@ -142,7 +142,7 @@ export default function VehicleSelectorModal() {
             <p className="mt-3 text-lg font-bold">{chosen.label} enregistré</p>
             <p className="text-sm text-ink/55">Que souhaitez-vous faire ?</p>
             <div className="mt-6 grid gap-3 sm:grid-cols-3">
-              <button className="btn-primary" onClick={() => go(`/diagnostic?model=${chosen.id}`)}><Stethoscope size={16} /> Diagnostic gratuit</button>
+              <button className="btn-primary" onClick={() => go(`/diagnostic?model=${chosen.id}`)}><Stethoscope size={16} /> Demander un devis</button>
               <button className="btn-ghost" onClick={() => go(`/boutique?model=${chosen.id}`)}><ShoppingBag size={16} /> Batteries compatibles</button>
               <button className="btn-ghost" onClick={() => go(`/modeles/${chosen.slug}`)}>Fiche du modèle</button>
             </div>
