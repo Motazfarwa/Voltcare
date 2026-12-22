@@ -16,8 +16,9 @@ export default function Diagnostic() {
     vehicle_year: "", mileage_km: "",
     symptom_ids: (params.get("symptoms") || "").split(",").filter(Boolean).map(Number),
     fault_codes: (params.get("codes") || "").split(",").filter(Boolean).map((c) => c.toUpperCase()),
-    customer_name: "", phone: "", email: "", city: "",
+    customer_name: "", phone: "", email: "", city: "", notes: "",
   });
+  const [otherOn, setOtherOn] = useState(false);
   const [code, setCode] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState(null);
@@ -48,6 +49,7 @@ export default function Diagnostic() {
         phone: form.phone.trim(),
         email: form.email.trim() || null,
         city: form.city.trim() || null,
+        notes: otherOn && form.notes.trim() ? form.notes.trim() : null,
       });
       navigate("/merci", {
         state: {
@@ -100,6 +102,13 @@ export default function Diagnostic() {
                   </button>
                 );
               })}
+                <button type="button" onClick={() => setOtherOn(!otherOn)} className={`flex items-center gap-3 rounded-xl border p-3 text-left transition ${otherOn ? "border-brand-500 bg-brand-50" : "border-ink/10 hover:border-ink/25"}`}>
+                <span className={`grid h-5 w-5 place-items-center rounded-md border ${otherOn ? "border-brand-500 bg-brand-500 text-white" : "border-ink/25"}`}>{otherOn && <Check size={14} />}</span>
+                <span className="flex-1 text-sm font-medium">Autre</span>
+              </button>
+              {otherOn && (
+                <textarea className="input min-h-[96px]" maxLength={1000} value={form.notes} onChange={(e) => set("notes", e.target.value)} placeholder="Décrivez ce que vous constatez (bruit, voyant, message à l'écran…)" autoFocus />
+              )}
             </div>
             <label className="label mt-5">Codes défaut (facultatif)</label>
             <div className="flex gap-2">
