@@ -8,8 +8,8 @@ export const useSiteFilter = () => useContext(Ctx);
 
 export const SITE_STYLE = {
   voltcare: { dot: "#2F5BFF", cls: "bg-[#EEF2FF] text-[#1E40D6]" },
-  ampere: { dot: "#FFC400", cls: "bg-[#FFF6CC] text-[#5C4600]" },
-  cellia: { dot: "#0D7668", cls: "bg-[#E6F5F1] text-[#0A5E53]" },
+  hybervolt: { dot: "#16A34A", cls: "bg-[#E8F7EE] text-[#0F6B32]" },
+  bsdepower: { dot: "#F97316", cls: "bg-[#FFF1E6] text-[#9A3A06]" },
 };
 
 export function SiteFilterProvider({ children }) {
