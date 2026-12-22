@@ -160,7 +160,7 @@ export default function Shop() {
             <p className="mt-1 text-white/75">Faites le diagnostic gratuit ou appelez-nous, on vous répond en quelques minutes.</p>
           </div>
           <div className="flex shrink-0 gap-3">
-            <Link to="/diagnostic" className="btn bg-white text-brand-700 hover:bg-brand-50">Diagnostic gratuit</Link>
+            <Link to="/diagnostic" className="btn bg-white text-brand-700 hover:bg-brand-50">Demander un devis</Link>
             <a href={PHONE_HREF} className="btn bg-white/10 text-white ring-1 ring-white/30 hover:bg-white/20">Appeler</a>
           </div>
         </motion.div>
