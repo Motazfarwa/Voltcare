@@ -6,6 +6,7 @@ import { CheckCircle2, ClipboardCheck, PhoneCall, Wrench } from "lucide-react";
 
 const TEXTS = {
   contact: { badge: "Demande envoyée", title: "votre demande a bien été enregistrée", lead: "Un conseiller de l'atelier l'étudie et revient vers vous très rapidement." },
+  diagnostic: { badge: "Demande de diagnostic envoyée", title: "votre demande de diagnostic est enregistrée", lead: "Un conseiller vous rappelle très rapidement pour fixer votre diagnostic." },
   rappel: { badge: "Rappel demandé", title: "votre demande de rappel est enregistrée", lead: "Un conseiller vous rappelle très rapidement pour parler de votre diagnostic." },
   commande: { badge: "Commande enregistrée", title: "votre commande a bien été enregistrée", lead: "Un conseiller vous contacte pour confirmer la compatibilité avant tout paiement." },
 };
@@ -32,6 +33,7 @@ export default function Thanks() {
   const rows = [
     state?.reference && ["Référence", state.reference],
     state?.vehicle && ["Véhicule", state.vehicle],
+    state?.estimate && ["Estimation indicative", state.estimate],
     state?.total && ["Total", state.total],
     ["Date", date],
   ].filter(Boolean);
