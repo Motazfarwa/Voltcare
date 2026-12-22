@@ -67,7 +67,6 @@ export default function Navbar() {
           <a href={PHONE_HREF} className="hidden items-center gap-2 whitespace-nowrap rounded-full px-3 py-2 text-[14px] font-semibold opacity-80 hover:opacity-100 2xl:flex" aria-label={`Appeler le ${PHONE}`}>
             <Phone size={15} /><span className="num">{PHONE}</span>
           </a>
-          <Link to="/diagnostic" className="btn-primary hidden px-4 py-2 text-[14px] sm:inline-flex">Diagnostic gratuit</Link>
           <button className="rounded-full p-2 lg:hidden" onClick={() => setOpen(!open)} aria-label="Menu" aria-expanded={open}>{open ? <X /> : <Menu />}</button>
         </div>
       </div>
@@ -84,7 +83,7 @@ export default function Navbar() {
             <button onClick={() => { setOpen(false); openSelector(); }} className="py-3 text-left text-[16px] text-ink/60">
               {vehicle ? `Mon véhicule : ${vehicle.label}` : "Choisir mon véhicule"}
             </button>
-            <Link to="/diagnostic" className="btn-primary mt-3 w-full py-3.5">Diagnostic gratuit</Link>
+            <Link to="/diagnostic" className="btn-primary mt-3 w-full py-3.5">Demander un devis</Link>
           </motion.nav>
         )}
       </AnimatePresence>
