@@ -47,7 +47,7 @@ function MobileBar() {
     <motion.div initial={{ y: 90 }} animate={{ y: 0 }} transition={{ delay: 1, type: "spring", stiffness: 220, damping: 26 }}
       className="fixed inset-x-3 bottom-3 z-40 grid grid-cols-2 gap-2 rounded-2xl bg-white/90 p-2 shadow-lift ring-1 ring-ink/10 backdrop-blur-xl lg:hidden">
       <a href={PHONE_HREF} className="flex items-center justify-center gap-2 rounded-xl bg-fog py-3 text-[15px] font-semibold text-ink"><Phone size={17} />Appeler</a>
-      <Link to="/diagnostic" className="flex items-center justify-center gap-2 rounded-xl bg-brand-600 py-3 text-[15px] font-semibold text-white"><Stethoscope size={17} />Diagnostic gratuit</Link>
+      <Link to="/diagnostic" className="flex items-center justify-center gap-2 rounded-xl bg-brand-600 py-3 text-[15px] font-semibold text-white"><Stethoscope size={17} />Demander un devis</Link>
     </motion.div>
   );
 }
