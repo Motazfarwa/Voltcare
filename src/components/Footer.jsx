@@ -3,7 +3,7 @@ import { Logo } from "./ui";
 import { EMAIL, PHONE, PHONE_HREF } from "../lib/format";
 
 const COLS = [
-  ["Services", [["/diagnostic", "Diagnostic gratuit"], ["/services", "Réparation et équilibrage"], ["/boutique?category=hv_pack_reconditioned", "Batteries reconditionnées"], ["/boutique?category=battery_12v", "Batteries 12 V"]]],
+  ["Services", [["/diagnostic", "Demande de devis"], ["/services", "Réparation et équilibrage"], ["/boutique?category=hv_pack_reconditioned", "Batteries reconditionnées"], ["/boutique?category=battery_12v", "Batteries 12 V"]]],
   ["Ressources", [["/symptomes", "Symptômes"], ["/codes-defaut", "Codes défaut"], ["/modeles", "Modèles compatibles"], ["/guides", "Guides"], ["/suivi-commande", "Suivre ma commande"]]],
 ];
 
