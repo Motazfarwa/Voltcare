@@ -63,7 +63,7 @@ export default function Diagnostic() {
 
   return (
     <>
-      <PageHeader chip="Diagnostic gratuit" title="Votre demande de" highlight="diagnostic"
+      <PageHeader chip="Demande de devis" title="Votre demande de" highlight="devis"
         subtitle="Un seul formulaire : votre véhicule, ce que vous constatez et vos coordonnées. Un conseiller vous rappelle." />
       <section className="container-x max-w-3xl py-12">
         <form onSubmit={submit} className="card grid gap-8 p-6 sm:p-8">
