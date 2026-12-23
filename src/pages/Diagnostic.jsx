@@ -51,15 +51,17 @@ export default function Diagnostic() {
         city: form.city.trim() || null,
         notes: otherOn && form.notes.trim() ? form.notes.trim() : null,
       });
-      navigate("/merci", {
-        state: {
+      const reference = r.reference || "";
+      try {
+        sessionStorage.setItem("thanks", JSON.stringify({
           kind: "diagnostic",
-          reference: r.reference,
+          reference,
           firstName: form.customer_name.trim().split(" ")[0],
           vehicle: vehicle ? `${vehicle.label}${form.vehicle_year ? ` · ${form.vehicle_year}` : ""}` : "",
           estimate: r.estimate_min != null ? `${eur(r.estimate_min)} – ${eur(r.estimate_max)}` : "",
-        },
-      });
+        }));
+      } catch { /* stockage bloqué : la page affichera quand même la référence */ }
+      window.location.assign("/merci?ref=" + encodeURIComponent(reference));
     } catch (err) { setError(err); setBusy(false); }
   };
 
