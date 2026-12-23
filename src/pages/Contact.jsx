@@ -13,7 +13,7 @@ const TYPES = [["diagnostic", "Diagnostic batterie"], ["reparation", "Réparatio
 
 export default function Contact() {
   const { vehicle } = useVehicle();
-  const [form, setForm] = useState({ name: "", email: "", phone: "", city: "", request_type: "diagnostic", vehicle: vehicle?.label || "", message: "", wants_callback: true });
+  const [form, setForm] = useState({ name: "", email: "", phone: "", postal_code: "", city: "", request_type: "diagnostic", vehicle: vehicle?.label || "", message: "", wants_callback: true });
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState(null);
   const [done, setDone] = useState(false);
@@ -48,6 +48,7 @@ export default function Contact() {
               <div><label className="label">Nom complet *</label><input required className="input" placeholder="Votre nom" value={form.name} onChange={set("name")} /></div>
               <div><label className="label">Email *</label><input required type="email" className="input" placeholder="vous@email.com" value={form.email} onChange={set("email")} /></div>
               <div><label className="label">Téléphone *</label><input required className="input" placeholder="06 00 00 00 00" value={form.phone} onChange={set("phone")} /></div>
+              <div><label className="label">Code postal</label><input className="input" inputMode="numeric" autoComplete="postal-code" placeholder="75011" value={form.postal_code} onChange={set("postal_code")} /></div>
               <div><label className="label">Ville</label><input className="input" value={form.city} onChange={set("city")} /></div>
               <div><label className="label">Type de demande</label>
                 <select className="input" value={form.request_type} onChange={set("request_type")}>{TYPES.map(([v, l]) => <option key={v} value={v}>{l}</option>)}</select></div>
