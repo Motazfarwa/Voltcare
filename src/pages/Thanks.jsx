@@ -18,7 +18,11 @@ const STEPS = [
 ];
 
 export default function Thanks() {
-  const { state } = useLocation();
+  const location = useLocation();
+  const ref = new URLSearchParams(location.search).get("ref");
+  let saved = null;
+  try { saved = JSON.parse(sessionStorage.getItem("thanks") || "null"); } catch { /* stockage bloqué */ }
+  const state = { ...(saved && (!ref || saved.reference === ref) ? saved : {}), ...(location.state || {}), ...(ref ? { reference: ref } : {}) };
 
   // Page de remerciement : jamais indexée par Google.
   useEffect(() => {
