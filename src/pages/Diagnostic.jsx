@@ -61,7 +61,7 @@ export default function Diagnostic() {
           estimate: r.estimate_min != null ? `${eur(r.estimate_min)} – ${eur(r.estimate_max)}` : "",
         }));
       } catch { /* stockage bloqué : la page affichera quand même la référence */ }
-      window.location.assign("/merci?ref=" + encodeURIComponent(reference));
+     window.location.assign("/diagnostic/merci/?ref=" + encodeURIComponent(reference));
     } catch (err) { setError(err); setBusy(false); }
   };
 
