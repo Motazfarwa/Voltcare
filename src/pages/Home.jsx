@@ -155,7 +155,7 @@ function Hero() {
             </div>
             <motion.p initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, ease: EASE, delay: 0.6 }}
               className="mt-4 max-w-xl text-[18px] leading-relaxed text-white/70">
-              Nous mesurons chaque module et ne remplaçons que ceux qui sont faibles. Jusqu'à cinq fois moins cher qu'une batterie neuve, garanti 24 mois.
+              Nous mesurons chaque module et ne remplaçons que ceux qui sont faibles. Jusqu'à cinq fois moins cher qu'une batterie neuve, avec une garantie jusqu'à 24 mois.
             </motion.p>
             <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, ease: EASE, delay: 0.75 }}
               className="mt-9 flex flex-wrap items-center gap-3">
@@ -175,7 +175,7 @@ function Hero() {
             <motion.div initial={{ opacity: 0, scale: 0.8 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 1.6, type: "spring", stiffness: 200, damping: 16 }}
               className="absolute -bottom-10 -left-16 flex items-center gap-3 rounded-2xl bg-white px-4 py-3 text-ink shadow-lift">
               <span className="grid h-10 w-10 place-items-center rounded-xl bg-cell/15 text-cell"><ShieldCheck size={20} /></span>
-              <span className="text-[13px] leading-tight"><span className="block font-bold">Garantie 24 mois</span><span className="text-ink/55">réparations et reconditionnées</span></span>
+              <span className="text-[13px] leading-tight"><span className="block font-bold">Garantie jusqu'à 24 mois</span><span className="text-ink/55">réparations et reconditionnées</span></span>
             </motion.div>
             <motion.div initial={{ opacity: 0, scale: 0.8 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 1.9, type: "spring", stiffness: 200, damping: 16 }}
               className="absolute -right-6 -top-12 flex items-center gap-2 rounded-2xl bg-white/95 px-4 py-2.5 text-[13px] font-semibold text-ink shadow-lift">
@@ -189,9 +189,9 @@ function Hero() {
       <div className="container-x relative z-10 w-full pb-8">
         <div className="flex flex-wrap items-end justify-between gap-6 border-t border-white/15 pt-6">
           <div className="grid grid-cols-3 gap-6 sm:gap-12">
-            {[[46, "", "modèles compatibles"], [2, " min", "pour le diagnostic"], [24, " mois", "de garantie"]].map(([n, s, l]) => (
+                        {[[46, "", "modèles compatibles"], [2, " min", "pour le diagnostic"], [24, " mois", "de garantie", "jusqu'à "]].map(([n, s, l, pre]) => (
               <div key={l}>
-                <p className="font-display text-[26px] font-bold sm:text-[34px]"><Counter to={n} suffix={s} /></p>
+                <p className="font-display text-[26px] font-bold sm:text-[34px]">{pre && <span className="text-[0.5em] font-semibold">{pre}</span>}<Counter to={n} suffix={s} /></p>
                 <p className="text-[13px] text-white/55">{l}</p>
               </div>
             ))}
@@ -283,7 +283,7 @@ const STORY = [
   ["Mesure", "Chaque module est mesuré : tension et résistance interne. En atelier, c'est gratuit."],
   ["Détection", "Les modules faibles apparaissent immédiatement. Sur une Prius, souvent 2 ou 3 sur 28."],
   ["Remplacement", "On remplace uniquement ces modules, par des modules testés et appariés."],
-  ["Équilibrage", "Tout le pack est rééquilibré. Votre batterie retrouve sa puissance, garantie 24 mois."],
+  ["Équilibrage", "Tout le pack est rééquilibré. Votre batterie retrouve sa puissance, avec une garantie jusqu'à 24 mois."],
 ];
 
 function Story() {
@@ -402,7 +402,7 @@ function WhyUs() {
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
   const y = useTransform(scrollYProgress, [0, 1], ["-12%", "12%"]);
   const items = [
-    [ShieldCheck, "Garantie 24 mois", "Sur les réparations et les batteries reconditionnées."],
+    [ShieldCheck, "Garantie jusqu'à 24 mois", "12 ou 24 mois selon la batterie et l'intervention, indiqués sur chaque fiche."],
     [MapPin, "À l'atelier ou chez vous", "Techniciens habilités haute tension, selon votre zone."],
     [Leaf, "Ancienne batterie recyclée", "Rien ne part à la décharge, les modules sains sont réutilisés."],
   ];
@@ -417,9 +417,9 @@ function WhyUs() {
           <Reveal><p className="text-[14px] font-semibold text-[#6EF0C0]">Pourquoi VoltCare</p></Reveal>
           <Words as="h2" text="Une batterie qui repart, sans mauvaise surprise." className="mt-3 text-[36px] leading-[1.06] sm:text-[50px]" />
           <div className="mt-10 grid grid-cols-2 gap-6 sm:grid-cols-4">
-            {[[46, "", "modèles"], [24, " mois", "garantie"], [2, " min", "diagnostic"], [7, "j/7", "ouvert"]].map(([n, s, l], k) => (
+                     {[[46, "", "modèles"], [24, " mois", "garantie", "jusqu'à "], [2, " min", "diagnostic"], [7, "j/7", "ouvert"]].map(([n, s, l, pre], k) => (
               <Reveal key={l} delay={k * 0.08}>
-                <p className="whitespace-nowrap font-display text-[30px] font-bold"><Counter to={n} suffix={s} /></p>
+                <p className="whitespace-nowrap font-display text-[30px] font-bold">{pre && <span className="text-[0.5em] font-semibold">{pre}</span>}<Counter to={n} suffix={s} /></p>
                 <p className="text-[13px] text-white/55">{l}</p>
               </Reveal>
             ))}
@@ -516,7 +516,7 @@ function Calls() {
 const FAQ = [
   ["Le diagnostic est-il vraiment gratuit ?", "Oui, gratuit et sans engagement. En atelier il prend environ 2 minutes : lecture des codes défaut et mesure de chaque module. Vous recevez le rapport par email."],
   ["Combien coûte une réparation ?", "En général entre 400 et 1 200 € pour une batterie hybride, car seuls les modules faibles sont changés. L'équilibrage commence à 149 € et un remplacement complet à 990 €. Le prix exact vous est donné après le diagnostic."],
-  ["Quelle est la garantie ?", "24 mois sur les batteries reconditionnées et les réparations (12 à 24 mois selon l'intervention). La garantie de chaque produit est indiquée sur sa fiche."],
+  ["Quelle est la garantie ?", "Garantie jusqu'à 24 mois : 12 ou 24 mois selon la batterie et l'intervention. La durée exacte est indiquée sur chaque produit, chaque service et sur votre devis."],
   ["Pouvez-vous venir chez moi ?", "Oui, selon votre zone : nos techniciens habilités haute tension se déplacent. Pour un produit de la boutique, la pose en atelier ou à domicile est à 89 €."],
   ["J'ai un voyant allumé, puis-je encore rouler ?", "Cela dépend du code. En cas de voyant rouge, d'odeur de brûlé ou de fumée, arrêtez-vous et coupez le contact. Sinon, consultez la page Codes défaut ou demandez à notre assistant, il vous répond tout de suite."],
   ["Quelles marques prenez-vous en charge ?", `Les hybrides et électriques des principales marques : ${BRANDS.slice(0, 10).join(", ")}… La liste complète est sur la page Modèles.`],
