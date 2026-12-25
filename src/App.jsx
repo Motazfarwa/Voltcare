@@ -67,6 +67,7 @@ export default function App() {
         <Route path="guides/:slug" element={<GuideDetail />} />
         <Route path="contact" element={<Contact />} />
         <Route path="merci" element={<Thanks />} />
+        <Route path="diagnostic/merci" element={<Thanks />} />
         <Route path="*" element={<NotFound />} />
       </Route>
 
