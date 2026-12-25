@@ -44,12 +44,14 @@ export function Words({ text, className = "", delay = 0, stagger = 0.06, as = "h
 export function Counter({ to, prefix = "", suffix = "", duration = 1.6, className = "" }) {
   const ref = useRef(null);
   const inView = useInView(ref, { once: true });
-  const [v, setV] = useState(0);
+  const reduce = useReducedMotion();
+  // La vraie valeur est affichée d'emblée (Google, captures, animations coupées) ; l'animation n'est qu'un bonus.
+  const [v, setV] = useState(to);
   useEffect(() => {
-    if (!inView) return;
-    const c = animate(0, to, { duration, ease: EASE, onUpdate: (x) => setV(Math.round(x)) });
-    return () => c.stop();
-  }, [inView, to, duration]);
+    if (!inView || reduce) { setV(to); return; }
+    const c = animate(0, to, { duration, ease: EASE, onUpdate: (x) => setV(Math.round(x)), onComplete: () => setV(to) });
+    return () => { c.stop(); setV(to); };
+  }, [inView, reduce, to, duration]);
   return <span ref={ref} className={`num ${className}`}>{prefix}{v.toLocaleString("fr-FR")}{suffix}</span>;
 }
 
