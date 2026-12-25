@@ -32,10 +32,11 @@ export default function ProductCard({ p }) {
           <Link to={`/boutique/${p.slug}`} className="transition-colors hover:text-brand-600">{p.name}</Link>
         </h3>
         <p className="mt-2 line-clamp-2 text-[14px] leading-relaxed text-ink/55">{p.short_description}</p>
+        {p.warranty_months > 0 && <p className="mt-2 text-[13px] font-semibold text-cell">Garantie {p.warranty_months} mois</p>}
         <div className="mt-auto flex items-center justify-between gap-3 pt-6">
           <p className="num font-display text-[20px] font-semibold">
             {eur(p.price)}
-            {p.compare_at_price && <span className="ml-2 font-sans text-[13px] font-normal text-ink/35 line-through">{eur(p.compare_at_price)}</span>}
+            {p.compare_at_price > p.price && p.category?.startsWith("hv_pack") && <span className="block font-sans text-[12px] font-normal text-ink/50">Neuve constructeur : {eur(p.compare_at_price)}</span>}
           </p>
           <button disabled={p.stock < 1} onClick={() => add(p)} aria-label="Ajouter au panier"
             className="btn-primary h-11 gap-1.5 px-4 py-0 text-[14px]">{p.stock < 1 ? "Épuisé" : <><Plus size={16} />Ajouter</>}</button>
