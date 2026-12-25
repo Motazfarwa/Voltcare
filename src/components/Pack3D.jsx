@@ -96,6 +96,7 @@ export default function Pack3D({ mode = "hero", stage = 0, className = "" }) {
             return (
               <Cell key={i} i={i} state={st}
                 energyDelay={mode === "hero" || stage === 3 ? (i % COLS) * 0.14 + Math.floor(i / COLS) * 0.05 : null}
+                label={mode === "story" ? fmt(st === "fresh" ? 7.9 : VOLTS[i]) : null} />
             );
           })}
           {/* scan line for stage 0 */}
