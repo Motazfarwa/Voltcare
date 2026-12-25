@@ -8,9 +8,9 @@ import { Photo, Sparks } from "../site/media";
 const EASE = [0.2, 0.7, 0.2, 1];
 const SERVICES = [
   { icon: Stethoscope, photo: PHOTOS.engineBay, art: "battery", title: "Diagnostic batterie", price: "Gratuit", points: ["Lecture des codes défaut", "Mesure de chaque module", "Rapport envoyé par email"], cta: ["/diagnostic", "Lancer le diagnostic"] },
-  { icon: Gauge, photo: PHOTOS.batteryBench, art: "battery", title: "Équilibrage", price: "Dès 149 €", points: ["Charge et décharge contrôlées", "Récupère de l'autonomie", "Conseillé si la batterie faiblit"], cta: ["/contact", "Prendre rendez-vous"] },
+  { icon: Gauge, photo: PHOTOS.batteryBench, art: "battery", title: "Équilibrage", price: "Dès 149 €", points: ["Charge et décharge contrôlées", "Récupère de l'autonomie", "Garantie 12 mois"], cta: ["/contact", "Prendre rendez-vous"] },
   { icon: Wrench, photo: PHOTOS.lift, art: "workshop", title: "Réparation", price: "400 – 1 200 €", points: ["Seuls les modules faibles changent", "Modules testés avant montage", "Garantie de 12 à 24 mois"], cta: ["/contact", "Demander un devis"] },
-  { icon: BatteryCharging, photo: PHOTOS.hybridBadge, art: "car", title: "Remplacement", price: "Dès 990 €", points: ["Batterie reconditionnée ou neuve", "Ancienne batterie recyclée", "Pose en atelier ou à domicile"], cta: ["/boutique", "Voir les batteries"] },
+  { icon: BatteryCharging, photo: PHOTOS.hybridBadge, art: "car", title: "Remplacement", price: "Dès 990 €", points: ["Batterie reconditionnée ou neuve", "Garantie 12 ou 24 mois selon la batterie", "Pose en atelier ou à domicile"], cta: ["/boutique", "Voir les batteries"] },
 ];
 const STEPS = ["Vous réservez en ligne ou par téléphone", "On teste la batterie devant vous", "On vous donne un prix clair, sans surprise", "On répare ou on remplace, puis essai sur route"];
 
