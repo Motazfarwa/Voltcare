@@ -40,10 +40,10 @@ function Gallery({ p }) {
               )}
             </motion.div>
           </AnimatePresence>
-          {p.compare_at_price && (
+           {p.compare_at_price > p.price && p.category?.startsWith("hv_pack") && (
             <motion.span initial={{ scale: 0, rotate: -20 }} animate={{ scale: 1, rotate: -8 }} transition={{ type: "spring", delay: .5 }}
               className="absolute left-5 top-5 grid h-20 w-20 place-items-center rounded-full bg-[#FFC400] text-center text-[20px] font-extrabold leading-none text-[#0E1628] shadow-lift">
-              −{Math.round((1 - p.price / p.compare_at_price) * 100)}%
+              <span>−{Math.round((1 - p.price / p.compare_at_price) * 100)}%<span className="block text-[10px] font-bold">vs neuve</span></span>
             </motion.span>
           )}
         </div>
@@ -170,7 +170,7 @@ export default function ProductDetail() {
             ) : null,
             <div key="p" className="mt-7 flex items-end gap-3">
               <span className="num text-[44px] font-extrabold leading-none">{eur(p.price)}</span>
-              {p.compare_at_price && <span className="pb-1 text-lg text-ink/40 line-through">{eur(p.compare_at_price)}</span>}
+              {p.compare_at_price > p.price && p.category?.startsWith("hv_pack") && <span className="pb-1 text-[15px] text-ink/55">Neuve constructeur : {eur(p.compare_at_price)}</span>}
             </div>,
             <p key="s" className="mt-2 flex items-center gap-2 text-sm text-ink/60">
               <span className={`relative flex h-2.5 w-2.5 ${p.stock > 0 ? "" : "opacity-40"}`}><span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-cell opacity-60" /><span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-cell" /></span>
