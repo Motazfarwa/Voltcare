@@ -625,7 +625,6 @@ export default function Home() {
       <VehicleTypes />
       <Services />
       <Story />
-      <Prices />
       <WhyUs />
       <Shop products={products} />
       <Calls />
