@@ -29,7 +29,6 @@ export default function Services() {
               <Photo src={s.photo} alt={s.title} art={s.art} className="aspect-[16/8]" imgClassName="group-hover:scale-110">
                 <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/10 to-transparent" />
                 <span className="absolute left-5 top-5 grid h-12 w-12 place-items-center rounded-2xl bg-white text-brand-600 shadow-lift transition duration-500 group-hover:rotate-[-8deg] group-hover:scale-110"><s.icon size={22} /></span>
-                <span className="num absolute bottom-5 right-5 rounded-full bg-white px-4 py-1.5 text-[15px] font-bold text-ink shadow">{s.price}</span>
                 <h2 className="absolute bottom-5 left-5 text-[28px] font-bold text-white">{s.title}</h2>
               </Photo>
               <div className="p-6 sm:p-7">
