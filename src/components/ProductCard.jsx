@@ -34,12 +34,8 @@ export default function ProductCard({ p }) {
         <p className="mt-2 line-clamp-2 text-[14px] leading-relaxed text-ink/55">{p.short_description}</p>
         {p.warranty_months > 0 && <p className="mt-2 text-[13px] font-semibold text-cell">Garantie {p.warranty_months} mois</p>}
         <div className="mt-auto flex items-center justify-between gap-3 pt-6">
-          <p className="num font-display text-[20px] font-semibold">
-            {eur(p.price)}
-            {p.compare_at_price > p.price && p.category?.startsWith("hv_pack") && <span className="block font-sans text-[12px] font-normal text-ink/50">Neuve constructeur : {eur(p.compare_at_price)}</span>}
-          </p>
-          <button disabled={p.stock < 1} onClick={() => add(p)} aria-label="Ajouter au panier"
-            className="btn-primary h-11 gap-1.5 px-4 py-0 text-[14px]">{p.stock < 1 ? "Épuisé" : <><Plus size={16} />Ajouter</>}</button>
+             <p className="text-[14px] font-semibold text-ink/60">Prix sur devis</p>
+          <Link to="/diagnostic" className="btn-primary h-11 px-4 py-0 text-[14px]">Demander un devis</Link>
         </div>
       </div>
     </motion.article>
