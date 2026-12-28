@@ -40,12 +40,7 @@ function Gallery({ p }) {
               )}
             </motion.div>
           </AnimatePresence>
-           {p.compare_at_price > p.price && p.category?.startsWith("hv_pack") && (
-            <motion.span initial={{ scale: 0, rotate: -20 }} animate={{ scale: 1, rotate: -8 }} transition={{ type: "spring", delay: .5 }}
-              className="absolute left-5 top-5 grid h-20 w-20 place-items-center rounded-full bg-[#FFC400] text-center text-[20px] font-extrabold leading-none text-[#0E1628] shadow-lift">
-              <span>−{Math.round((1 - p.price / p.compare_at_price) * 100)}%<span className="block text-[10px] font-bold">vs neuve</span></span>
-            </motion.span>
-          )}
+ 
         </div>
       </Tilt>
       <div className="mt-4 grid grid-cols-3 gap-3">
@@ -169,22 +164,14 @@ export default function ProductDetail() {
               </div>
             ) : null,
             <div key="p" className="mt-7 flex items-end gap-3">
-              <span className="num text-[44px] font-extrabold leading-none">{eur(p.price)}</span>
-              {p.compare_at_price > p.price && p.category?.startsWith("hv_pack") && <span className="pb-1 text-[15px] text-ink/55">Neuve constructeur : {eur(p.compare_at_price)}</span>}
+                           <span className="text-[24px] font-bold leading-none">Prix sur devis</span>
             </div>,
             <p key="s" className="mt-2 flex items-center gap-2 text-sm text-ink/60">
               <span className={`relative flex h-2.5 w-2.5 ${p.stock > 0 ? "" : "opacity-40"}`}><span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-cell opacity-60" /><span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-cell" /></span>
               {p.stock > 0 ? `En stock (${p.stock}), expédiée sous 48 h` : "Disponible sur commande"}
             </p>,
             <div key="b" className="mt-7 flex gap-3">
-              <div className="flex items-center rounded-2xl bg-surface ring-1 ring-ink/10">
-                <button className="p-4" onClick={() => setQty(Math.max(1, qty - 1))} aria-label="Moins"><Minus size={16} /></button>
-                <span className="relative w-8 overflow-hidden text-center font-bold">
-                  <AnimatePresence mode="popLayout" initial={false}><motion.span key={qty} initial={{ y: 14, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: -14, opacity: 0 }} className="num block">{qty}</motion.span></AnimatePresence>
-                </span>
-                <button className="p-4" onClick={() => setQty(Math.min(Math.max(1, p.stock), qty + 1))} aria-label="Plus"><Plus size={16} /></button>
-              </div>
-              <AddButton p={p} qty={qty} />
+              <Link to="/diagnostic" className="btn-primary px-7 py-4 text-[16px]">Demander un devis</Link>
             </div>,
             <div key="g" className="mt-7 grid grid-cols-2 gap-3 text-sm">
               {[[ShieldCheck, `Garantie ${p.warranty_months} mois`], [Wrench, "Pose en atelier"], [Recycle, "Ancienne batterie reprise"], [Truck, "Livraison suivie"]].map(([I, t]) => (
