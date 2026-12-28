@@ -345,7 +345,6 @@ function Services() {
                   <Photo src={s.src} alt={s.alt} art="workshop" className="absolute inset-0" imgClassName="transition-transform duration-[1200ms] group-hover:scale-110" />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent" />
                   <span className="absolute left-4 top-4 grid h-11 w-11 place-items-center rounded-2xl bg-white text-brand-600 shadow-lift transition duration-500 group-hover:-rotate-6 group-hover:scale-110"><s.icon size={21} /></span>
-                  <span className="num absolute bottom-4 right-4 rounded-full bg-white px-3 py-1 text-[13px] font-bold text-ink">{s.price}</span>
                 </div>
                 <div className="flex flex-1 flex-col p-6">
                   <h3 className="flex items-center justify-between text-[21px]">{s.title}<ArrowUpRight size={19} className="text-ink/30 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-brand-600" /></h3>
