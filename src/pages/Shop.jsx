@@ -101,8 +101,8 @@ export default function Shop() {
             <label className="relative lg:w-52">
               <SlidersHorizontal size={16} className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-ink/45" />
               <select className="input appearance-none pl-10" value={sort} onChange={(e) => update("sort", e.target.value)} aria-label="Trier">
-                <option value="popular">Populaires</option><option value="price_asc">Prix croissant</option>
-                <option value="price_desc">Prix décroissant</option><option value="newest">Nouveautés</option>
+                <option value="popular">Populaires</option>
+                <option value="newest">Nouveautés</option>
               </select>
             </label>
           </div>
