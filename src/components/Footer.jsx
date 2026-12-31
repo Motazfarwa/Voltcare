@@ -26,7 +26,7 @@ export default function Footer() {
         <div>
           <h2 className="font-sans text-[13px] font-semibold uppercase tracking-[.12em] text-ink/40">Nous joindre</h2>
           <a href={PHONE_HREF} className="num mt-4 block font-display text-[20px] font-semibold hover:text-brand-600">{PHONE}</a>
-          <a href={`mailto:${EMAIL}`} className="mt-1 block text-ink/65 hover:text-brand-600">{EMAIL}</a>
+           {EMAIL && <a href={`mailto:${EMAIL}`} className="mt-1 block text-ink/65 hover:text-brand-600">{EMAIL}</a>}
           <p className="mt-3 text-ink/45">Atelier ouvert 7j/7.</p>
         </div>
       </div>
