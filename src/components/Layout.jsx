@@ -66,9 +66,17 @@ const PAGE_TITLES = {
   contact: "Contact",
 };
 
+// Titre précis écrit dans le HTML au build (scripts/snapshot.mjs) : gardé pour la page d'arrivée.
+const norm = (p) => p.replace(/\/+$/, "") || "/";
+const FIRST = typeof window !== "undefined" ? { path: norm(window.location.pathname), title: document.title } : null;
+
 function usePageTitle(pathname) {
   useEffect(() => {
-    const section = pathname.split("/")[1] || "";
+    if (FIRST && norm(pathname) === FIRST.path && document.querySelector('link[rel="canonical"]')) {
+      document.title = FIRST.title;
+      return;
+    }
+    const section
     const label = PAGE_TITLES[section];
     document.title = label ? `${label} | ${SITE.name}` : SITE.title;
   }, [pathname]);
