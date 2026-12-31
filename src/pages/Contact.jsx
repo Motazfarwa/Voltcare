@@ -64,7 +64,7 @@ export default function Contact() {
           <motion.div initial={{ opacity: 0, x: 30 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: .7, delay: .3 }} className="overflow-hidden rounded-panel shadow-soft">
             <Photo src={PHOTOS.workshop} alt="Notre atelier" art="workshop" zoom className="aspect-[16/10]" />
           </motion.div>
-          {[[Phone, "Téléphone", PHONE, PHONE_HREF], [Mail, "Email", EMAIL, `mailto:${EMAIL}`], [Clock, "Disponibilité", "Réponse rapide, 7j/7"], [Bot, "Assistant IA du site", "Répond par écrit 24h/24"]].map(([I, l, v, href], i) => (
+          {[[Phone, "Téléphone", PHONE, PHONE_HREF], [Mail, "Email", EMAIL, `mailto:${EMAIL}`], [Clock, "Disponibilité", "Réponse rapide, 7j/7"], [Bot, "Assistant IA du site", "Répond par écrit 24h/24"]].filter(([, , v]) => v).map(([I, l, v, href], i) => (
             <motion.a key={l} href={href} initial={{ opacity: 0, x: 30 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: .6, delay: .4 + i * .08 }} whileHover={{ x: 6 }} className="card flex items-center gap-4 p-5 transition hover:shadow-lift">
               <span className="grid h-11 w-11 place-items-center rounded-xl bg-brand-600 text-white"><I size={18} /></span>
               <span><span className="block text-xs text-ink/55">{l}</span><span className="font-semibold">{v}</span></span>
