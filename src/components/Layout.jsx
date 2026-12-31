@@ -76,7 +76,7 @@ function usePageTitle(pathname) {
       document.title = FIRST.title;
       return;
     }
-    const section
+    const section = pathname.split("/")[1] || "";
     const label = PAGE_TITLES[section];
     document.title = label ? `${label} | ${SITE.name}` : SITE.title;
   }, [pathname]);
