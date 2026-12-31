@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite --port 5173",
-    "build": "vite build",
+    "build": "vite build && node scripts/snapshot.mjs",
     "preview": "vite preview",
     "dev:ampere": "vite --mode ampere --port 5174",
     "dev:cellia": "vite --mode cellia --port 5175",
